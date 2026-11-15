@@ -36,7 +36,8 @@ Python 3.10+, Node 20+ (CI uses 22). Three.js and esbuild versions are locked.
 ```sh
 python desk_spatial_mapper.py
 python verify_desk_racer.py
-python -m unittest discover -s tests -v
+python -m pip install pytest
+python -m pytest -q
 npm test
 node tools/replay.mjs
 node tools/build.mjs
