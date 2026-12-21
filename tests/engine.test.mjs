@@ -40,3 +40,17 @@ test('restart produces a new waiting state and fixed clock clamps long pauses',(
   const reset=createState(scene);assert.equal(reset.speed,0);assert.equal(reset.active,false);assert.equal(reset.time,0);
   const clock=new FixedClock();clock.advance(10,()=>{});assert.equal(clock.steps,30);clock.reset();assert.equal(clock.accumulator,0);
 });
+test('createState rejects malformed routes with a clear error',()=>{
+  const badRoutes=[
+    undefined,[],[{x:0,z:0}],null,[null],[true,false],
+    ['left','right'],[{x:null,z:0},{x:1,z:1}],
+    [{x:true,z:0},{x:1,z:1}],
+    [{x:'0',z:0},{x:1,z:1}],
+    [{x:Infinity,z:0},{x:1,z:1}],
+    [{x:0,z:NaN},{x:1,z:1}],
+  ];
+  for(const route of badRoutes){
+    const malformed={...scene,route};
+    assert.throws(()=>createState(malformed),{name:'TypeError',message:'Scene route requires at least two finite points'});
+  }
+});

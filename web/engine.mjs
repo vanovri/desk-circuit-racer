@@ -15,6 +15,9 @@ export function collision(a,b,scene){
 }
 function segmentDistance(a,b,p){const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));return Math.hypot(a.x+t*dx-p.x,a.z+t*dz-p.z);}
 export function createState(scene){
+  if(!Array.isArray(scene?.route)||scene.route.length<2||
+     scene.route.some(p=>!Number.isFinite(p?.x)||!Number.isFinite(p?.z)))
+    throw new TypeError('Scene route requires at least two finite points');
   const start=scene.route[0],next=scene.route[1];
   return {x:start.x,z:start.z,angle:Math.atan2(next.z-start.z,next.x-start.x),speed:0,time:0,lapStart:0,lap:1,
     nextCheckpoint:1,bestLap:null,impacts:0,hit:null,contactUntil:0,active:false,guidedWaypoint:1};
