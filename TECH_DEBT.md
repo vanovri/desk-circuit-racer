@@ -39,6 +39,8 @@ Validation: Run nearest-cell oracle and mapping tests at 80, 160, and 300 cm wit
 
 ## 2. Validate route shape before deriving mutable state
 
+**Status: Resolved on 2026-12-22.** `createState` rejects a malformed route, and `tests/engine.test.mjs` covers it.
+
 Location: `web/engine.mjs:18-19`.
 
 `web/app.mjs` loads JSON from an embedded block or fetch and immediately calls `createState`. Missing or non-finite route coordinates can produce exceptions or NaN state before a clear diagnostic. This entry-point check makes the route contract explicit. It should complement validation for checkpoints, dimensions, and obstacles rather than be treated as a complete scene validator.
